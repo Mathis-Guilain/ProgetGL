@@ -1,0 +1,73 @@
+@startuml
+title Diagramme de classes d'analyse
+skinparam classAttributeIconSize 0
+
+class Partie
+class Monde
+class Salle {
+  nom
+  description
+}
+class Sortie {
+  direction
+  verrouillée
+}
+class Tresor
+
+abstract class Personnage {
+  nom
+  pointsDeVie
+  dégâts
+}
+class Joueur
+class Monstre {
+  butin
+}
+class PNJ {
+  indice
+}
+class Inventaire
+
+abstract class Objet {
+  nom
+  description
+}
+class Cle
+class Potion {
+  pointsRendus
+}
+class Arme {
+  bonusDégâts
+}
+
+class Combat
+
+Partie "1" *-- "1" Monde
+Partie "1" *-- "1" Joueur
+Monde "1" *-- "1..*" Salle
+Salle "1" *-- "0..*" Sortie
+Sortie "*" --> "1" Salle : mène à
+Sortie "*" --> "0..1" Cle : ouverte par
+Salle "1" o-- "0..1" Tresor
+Salle "1" o-- "0..*" Objet
+Salle "1" o-- "0..*" Personnage
+Joueur "*" --> "1" Salle : se trouve dans
+Joueur "1" *-- "1" Inventaire
+Joueur "1" --> "0..1" Arme : arme équipée
+Inventaire "1" o-- "0..*" Objet
+
+Personnage <|-- Joueur
+Personnage <|-- Monstre
+Personnage <|-- PNJ
+Objet <|-- Cle
+Objet <|-- Potion
+Objet <|-- Arme
+
+Combat "1" --> "1" Joueur
+Combat "1" --> "1" Monstre
+
+note bottom of Joueur
+  {l'arme équipée appartient
+  à l'inventaire du joueur}
+end note
+@enduml

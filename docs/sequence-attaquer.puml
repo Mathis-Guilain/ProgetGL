@@ -1,0 +1,49 @@
+@startuml
+title Séquence de conception - attaquer (traversée du MVC)
+actor Joueur
+participant ":VueConsole" as V
+participant ":ControleurPrincipal" as CP
+participant ":ControleurCombat" as CC
+participant ":Partie" as P
+participant ":Combat" as C
+participant "m:Monstre" as M
+participant "j:Joueur" as J
+participant "s:Salle" as S
+
+Joueur -> V : saisit "attaquer"
+CP -> V : lireSaisie()
+V --> CP : "attaquer"
+CP -> CP : Commande.analyser(saisie)
+CP -> CC : traiter(commande)
+CC -> P : attaquer()
+
+P -> C : attaquerJoueur()
+C -> J : getDegats()
+J --> C : dégâts de base + bonus de l'arme équipée
+C -> M : subirDegats(n)
+C --> P : dégâts infligés
+
+alt le monstre est toujours vivant
+  P -> C : tourMonstre()
+  C -> J : subirDegats(dégâts du monstre)
+  C --> P : dégâts subis
+  opt le joueur n'est plus vivant
+    P -> P : etat = PERDUE, combatEnCours = null
+  end
+else le monstre est vaincu
+  P -> M : getButin()
+  M --> P : butin
+  P -> S : ajouterObjet(butin)
+  P -> P : combatEnCours = null
+  P -> S : contientTresor()
+  opt la salle contient le trésor
+    P -> P : etat = GAGNEE
+  end
+end
+
+P -> V : partieModifiee(texte du résultat)
+V --> Joueur : affiche le résultat du tour
+
+CP -> CP : choisirControleur()
+CP -> P : getCombatEnCours()
+@enduml

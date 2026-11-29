@@ -1,0 +1,29 @@
+@startuml
+title DSS - Combattre un monstre
+actor Joueur
+participant ":Système" as S
+
+Joueur -> S : aller(direction)
+S --> Joueur : description de la nouvelle salle
+S --> Joueur : début du combat (PV joueur, PV monstre)
+
+Joueur -> S : fuir()
+alt fuite ratée
+  S --> Joueur : "la fuite échoue"
+  S --> Joueur : attaque du monstre (PV joueur mis à jour)
+end
+
+loop tant que monstre et joueur vivants
+  Joueur -> S : attaquer()
+  S --> Joueur : dégâts infligés (PV monstre)
+  opt monstre encore vivant
+    S --> Joueur : attaque du monstre (PV joueur)
+  end
+end
+
+alt monstre vaincu
+  S --> Joueur : victoire, butin déposé dans la salle
+else joueur à 0 PV
+  S --> Joueur : défaite, fin de partie
+end
+@enduml

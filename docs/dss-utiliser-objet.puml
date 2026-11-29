@@ -1,0 +1,18 @@
+@startuml
+title DSS - Utiliser un objet (ouvrir une porte)
+actor Joueur
+participant ":Système" as S
+
+Joueur -> S : observer()
+S --> Joueur : description de la salle (sortie nord verrouillée)
+
+Joueur -> S : utiliser(clé)
+alt la clé correspond à la porte de la salle
+  S --> Joueur : "la porte est déverrouillée, la clé est consommée"
+else aucune porte correspondante
+  S --> Joueur : "cet objet n'a pas d'effet ici"
+end
+
+Joueur -> S : aller(nord)
+S --> Joueur : description de la nouvelle salle
+@enduml

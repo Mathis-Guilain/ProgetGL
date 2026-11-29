@@ -1,0 +1,89 @@
+@startuml
+title Vue, contrôleurs et persistance
+skinparam classAttributeIconSize 0
+hide empty members
+
+package modele {
+  interface ObservateurPartie {
+    +partieModifiee(evenement : String)
+  }
+  class Partie
+}
+
+package vue {
+  interface Vue {
+    +lireSaisie() : String
+    +afficherMessage(message : String)
+  }
+  class VueConsole
+}
+
+package controleur {
+  class Commande {
+    -verbe : String
+    -argument : String
+    +{static} analyser(saisie : String) : Commande
+    +getVerbe() : String
+    +getArgument() : String
+  }
+
+  interface Controleur {
+    +traiter(c : Commande)
+    +setPartie(p : Partie)
+  }
+
+  class ControleurPrincipal {
+    -inventaireOuvert : boolean
+    +lancer()
+    +ouvrirInventaire()
+    +fermerInventaire()
+    +remplacerPartie(p : Partie)
+    -choisirControleur()
+  }
+
+  class ControleurExploration
+  class ControleurCombat
+  class ControleurInventaire
+}
+
+package persistance {
+  class GestionnaireSauvegarde {
+    +sauvegarder(p : Partie, chemin : String)
+    +charger(chemin : String) : Partie
+  }
+}
+
+class Main
+
+ObservateurPartie <|-- Vue
+Vue <|.. VueConsole
+
+Controleur <|.. ControleurExploration
+Controleur <|.. ControleurCombat
+Controleur <|.. ControleurInventaire
+
+ControleurPrincipal *-- ControleurExploration
+ControleurPrincipal *-- ControleurCombat
+ControleurPrincipal *-- ControleurInventaire
+ControleurPrincipal --> "1" Controleur : controleurCourant
+ControleurPrincipal --> Vue
+ControleurPrincipal --> Partie
+ControleurPrincipal ..> Commande : crée
+
+ControleurExploration --> Partie
+ControleurExploration --> Vue
+ControleurExploration --> GestionnaireSauvegarde
+ControleurExploration --> ControleurPrincipal : ouvrirInventaire,\nremplacerPartie
+ControleurCombat --> Partie
+ControleurCombat --> Vue
+ControleurInventaire --> Partie
+ControleurInventaire --> Vue
+ControleurInventaire --> ControleurPrincipal : fermerInventaire
+
+Partie --> "*" ObservateurPartie
+GestionnaireSauvegarde ..> Partie
+
+Main ..> ControleurPrincipal
+Main ..> VueConsole
+Main ..> Partie
+@enduml

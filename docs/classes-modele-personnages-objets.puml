@@ -1,0 +1,97 @@
+@startuml
+title Modèle (2/2) - Personnages, inventaire et objets
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Personnage {
+  -nom : String
+  -pointsDeVie : int
+  -pointsDeVieMax : int
+  -degats : int
+  +getNom() : String
+  +getPointsDeVie() : int
+  +getPointsDeVieMax() : int
+  +getDegats() : int
+  +estVivant() : boolean
+  +subirDegats(n : int)
+  #ajouterPointsDeVie(n : int)
+  #restaurerPointsDeVie()
+}
+
+class Joueur {
+  +getInventaire() : Inventaire
+  +getSalleCourante() : Salle
+  +getSallePrecedente() : Salle
+  +deplacerVers(s : Salle)
+  +soigner(n : int)
+  +getDegats() : int
+}
+
+class Monstre {
+  -butin : Objet
+  +getButin() : Objet
+  +reinitialiser()
+}
+
+class PNJ {
+  -indice : String
+  +parler() : String
+}
+
+class Inventaire {
+  -armeEquipee : Arme
+  +ajouter(o : Objet)
+  +retirer(o : Objet)
+  +trouver(nom : String) : Objet
+  +equiper(a : Arme) : boolean
+  +getArmeEquipee() : Arme
+  +getObjets() : List<Objet>
+  +estVide() : boolean
+}
+
+abstract class Objet {
+  -nom : String
+  -description : String
+  +getNom() : String
+  +getDescription() : String
+  +{abstract} utiliser(j : Joueur) : String
+}
+
+class Cle {
+  +utiliser(j : Joueur) : String
+}
+
+class Potion {
+  -pointsRendus : int
+  +getPointsRendus() : int
+  +utiliser(j : Joueur) : String
+}
+
+class Arme {
+  -bonusDegats : int
+  +getBonusDegats() : int
+  +utiliser(j : Joueur) : String
+}
+
+class Salle
+class Sortie
+
+Personnage <|-- Joueur
+Personnage <|-- Monstre
+Personnage <|-- PNJ
+
+Objet <|-- Cle
+Objet <|-- Potion
+Objet <|-- Arme
+
+Joueur *-- "1" Inventaire
+Joueur --> "1" Salle : salleCourante
+Inventaire o-- "*" Objet
+Inventaire --> "0..1" Arme : armeEquipee
+Monstre --> "0..1" Objet : butin
+
+Cle ..> Salle : cherche une sortie
+Cle ..> Sortie : déverrouille
+Potion ..> Joueur : soigne
+Arme ..> Inventaire : s'équipe
+@enduml

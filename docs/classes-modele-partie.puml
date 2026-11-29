@@ -1,0 +1,130 @@
+@startuml
+title Modèle (1/2) - Partie, monde et combat
+skinparam classAttributeIconSize 0
+hide empty members
+
+enum Direction {
+  NORD
+  SUD
+  EST
+  OUEST
+  +getLibelle() : String
+  +{static} depuisTexte(texte : String) : Direction
+}
+
+enum EtatPartie {
+  EN_COURS
+  GAGNEE
+  PERDUE
+}
+
+interface ObservateurPartie {
+  +partieModifiee(evenement : String)
+}
+
+class Partie {
+  -etat : EtatPartie
+  -combatEnCours : Combat {transient}
+  -observateurs : List<ObservateurPartie> {transient}
+  +Partie(nomJoueur : String)
+  +deplacer(d : Direction)
+  +observer()
+  +ramasser(nomObjet : String)
+  +consulterInventaire()
+  +parler(nomPnj : String)
+  +utiliser(nomObjet : String)
+  +equiper(nomArme : String)
+  +attaquer()
+  +fuir()
+  +ajouterObservateur(o : ObservateurPartie)
+  +getEtat() : EtatPartie
+  +getJoueur() : Joueur
+  +getMonde() : Monde
+  +getCombatEnCours() : Combat
+}
+
+class Monde {
+  -salleDepart : Salle
+  +{static} creerDonjon() : Monde
+  +getSalleDepart() : Salle
+  +getSalles() : List<Salle>
+}
+
+class Salle {
+  -nom : String
+  -description : String
+  +ajouterSortie(d : Direction, s : Sortie)
+  +getSortie(d : Direction) : Sortie
+  +ajouterObjet(o : Objet)
+  +retirerObjet(o : Objet)
+  +trouverObjet(nom : String) : Objet
+  +getObjets() : List<Objet>
+  +ajouterPersonnage(p : Personnage)
+  +getPersonnages() : List<Personnage>
+  +getMonstreVivant() : Monstre
+  +trouverPNJ(nom : String) : PNJ
+  +setTresor(t : Tresor)
+  +getTresor() : Tresor
+  +contientTresor() : boolean
+}
+
+class Sortie {
+  -verrouillee : boolean
+  +getDestination() : Salle
+  +estVerrouillee() : boolean
+  +deverrouiller(c : Cle) : boolean
+}
+
+class Tresor {
+  -description : String
+  +getDescription() : String
+}
+
+class Combat {
+  -{static} CHANCE_FUITE : double
+  +Combat(j : Joueur, m : Monstre)
+  +attaquerJoueur() : int
+  +tourMonstre() : int
+  +tenterFuite() : boolean
+  +estTermine() : boolean
+  +getJoueur() : Joueur
+  +getMonstre() : Monstre
+}
+
+class Personnage
+class Joueur
+class Monstre
+class PNJ
+class Objet
+class Cle
+
+Partie *-- Monde
+Partie *-- Joueur
+Partie o-- "0..1" Combat
+Partie --> "*" ObservateurPartie
+Partie ..> EtatPartie
+
+Monde *-- "1..*" Salle
+Salle *-- "0..4" Sortie
+Salle ..> Direction
+Sortie --> "1" Salle : destination
+Sortie --> "0..1" Cle : cleRequise
+Salle o-- "0..1" Tresor
+Salle o-- "*" Objet
+Salle o-- "*" Personnage
+
+Personnage <|-- Joueur
+Personnage <|-- Monstre
+Personnage <|-- PNJ
+Joueur --> "1" Salle : salleCourante
+Joueur --> "0..1" Salle : sallePrecedente
+
+Combat --> Joueur
+Combat --> Monstre
+
+note right of Partie
+  Partie, Monde, Salle, Sortie, Tresor,
+  Personnage, Inventaire et Objet
+  implémentent Serializable (sauvegarde).
+end note
+@enduml

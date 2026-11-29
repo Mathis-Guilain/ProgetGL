@@ -1,0 +1,33 @@
+@startuml
+title Diagramme d'états - Partie
+skinparam nodesep 60
+skinparam ranksep 50
+
+[*] --> EnCours : nouvelle partie\nou chargement
+
+state EnCours {
+  [*] --> Exploration
+
+  state Exploration
+  state Inventaire
+  state Combat
+
+  Exploration : observer, ramasser, parler,
+  Exploration : utiliser, sauvegarder, charger
+  Exploration : aller [salle sans monstre vivant]
+  Inventaire : equiper, utiliser
+  Combat : attaquer, utiliser un objet, fuir
+
+  Exploration -left-> Inventaire : inventaire
+  Inventaire -right-> Exploration : fermer
+  Exploration -down-> Combat : aller\n[salle avec monstre vivant]
+  Combat -up-> Exploration : attaquer [monstre vaincu]\nou fuir [réussite]\n/ réinitialiser le monstre
+}
+
+Combat -down-> Gagnee : attaquer\n[monstre vaincu,\nsalle du trésor]
+Exploration -right-> Gagnee : aller [salle du trésor\nsans monstre vivant]
+Combat -down-> Perdue : [points de vie\ndu joueur = 0]
+
+Gagnee --> [*]
+Perdue --> [*]
+@enduml

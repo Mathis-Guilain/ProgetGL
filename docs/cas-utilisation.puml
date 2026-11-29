@@ -1,0 +1,42 @@
+@startuml
+title Diagramme de cas d'utilisation
+left to right direction
+skinparam packageStyle rectangle
+
+actor Joueur
+
+rectangle "Jeu d'aventures" {
+  usecase "Se déplacer" as UC1
+  usecase "Observer la salle" as UC2
+  usecase "Ramasser un objet" as UC3
+  usecase "Consulter l'inventaire" as UC4
+  usecase "Utiliser un objet" as UC5
+  usecase "Parler à un PNJ" as UC6
+  usecase "Combattre un monstre" as UC7
+  usecase "Sauvegarder la partie" as UC8
+  usecase "Charger une partie" as UC9
+  usecase "Ouvrir une porte verrouillée" as UC10
+  usecase "Attaquer" as UC11
+  usecase "Fuir" as UC12
+  usecase "Gérer l'inventaire" as UC13
+  usecase "Équiper une arme" as UC14
+}
+
+Joueur --> UC1
+Joueur --> UC2
+Joueur --> UC3
+Joueur --> UC5
+Joueur --> UC6
+Joueur --> UC7
+Joueur --> UC8
+Joueur --> UC9
+Joueur --> UC13
+
+UC7 .> UC1 : <<extend>>
+UC10 .> UC5 : <<extend>>
+UC7 ..> UC11 : <<include>>
+UC12 .> UC7 : <<extend>>
+UC13 ..> UC4 : <<include>>
+UC14 .> UC13 : <<extend>>
+UC5 .> UC13 : <<extend>>
+@enduml
