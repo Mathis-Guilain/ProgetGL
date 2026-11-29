@@ -48,7 +48,7 @@ public class ControleurExploration implements Controleur {
                     partie.parler(c.getArgument());
                 }
             }
-            case "inventaire" -> partie.consulterInventaire();
+            case "inventaire" -> principal.ouvrirInventaire();
             case "sauvegarder" -> sauvegarder();
             case "charger" -> charger();
             case "aide" -> vue.afficherMessage(

@@ -35,7 +35,9 @@ class CombatTest {
     @Test
     void armeAugmenteLesDegatsDuJoueur() {
         Joueur joueur = creerJoueur();
-        joueur.getInventaire().ajouter(new Arme("epee", "d", 3));
+        Arme epee = new Arme("epee", "d", 3);
+        joueur.getInventaire().ajouter(epee);
+        joueur.getInventaire().equiper(epee);
         Monstre monstre = new Monstre("gobelin", 8, 2, null);
         Combat combat = new Combat(joueur, monstre, tirageFixe(0.0));
 

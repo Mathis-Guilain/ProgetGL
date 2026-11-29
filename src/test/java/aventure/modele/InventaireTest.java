@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -11,20 +12,49 @@ import org.junit.jupiter.api.Test;
 class InventaireTest {
 
     @Test
-    void uneSeuleArmeEstAutorisee() {
+    void plusieursArmesPeuventEtrePorteesMaisUneSeuleEstEquipee() {
+        Inventaire inventaire = new Inventaire();
+        Arme epee = new Arme("epee", "d", 3);
+        Arme hache = new Arme("hache", "d", 4);
+        inventaire.ajouter(epee);
+        inventaire.ajouter(hache);
+
+        assertEquals(2, inventaire.getObjets().size());
+        assertNull(inventaire.getArmeEquipee());
+
+        assertTrue(inventaire.equiper(epee));
+        assertSame(epee, inventaire.getArmeEquipee());
+
+        assertTrue(inventaire.equiper(hache));
+        assertSame(hache, inventaire.getArmeEquipee());
+    }
+
+    @Test
+    void onNePeutPasEquiperUneArmeQueLOnNePortePas() {
         Inventaire inventaire = new Inventaire();
 
-        assertTrue(inventaire.ajouter(new Arme("epee", "d", 3)));
-        assertFalse(inventaire.ajouter(new Arme("hache", "d", 4)));
-        assertEquals(1, inventaire.getObjets().size());
+        assertFalse(inventaire.equiper(new Arme("epee", "d", 3)));
+        assertNull(inventaire.getArmeEquipee());
+    }
+
+    @Test
+    void retirerLArmeEquipeeLaDesequipe() {
+        Inventaire inventaire = new Inventaire();
+        Arme epee = new Arme("epee", "d", 3);
+        inventaire.ajouter(epee);
+        inventaire.equiper(epee);
+        inventaire.retirer(epee);
+
+        assertNull(inventaire.getArmeEquipee());
+        assertTrue(inventaire.estVide());
     }
 
     @Test
     void plusieursPotionsSontAutorisees() {
         Inventaire inventaire = new Inventaire();
+        inventaire.ajouter(new Potion("potion", "d", 10));
+        inventaire.ajouter(new Potion("potion", "d", 10));
 
-        assertTrue(inventaire.ajouter(new Potion("potion", "d", 10)));
-        assertTrue(inventaire.ajouter(new Potion("potion", "d", 10)));
         assertEquals(2, inventaire.getObjets().size());
     }
 
@@ -35,16 +65,6 @@ class InventaireTest {
 
         assertNotNull(inventaire.trouver("  EPEE "));
         assertNull(inventaire.trouver("hache"));
-    }
-
-    @Test
-    void retirerEnleveLObjet() {
-        Inventaire inventaire = new Inventaire();
-        Potion potion = new Potion("potion", "d", 10);
-        inventaire.ajouter(potion);
-        inventaire.retirer(potion);
-
-        assertTrue(inventaire.estVide());
     }
 
     @Test

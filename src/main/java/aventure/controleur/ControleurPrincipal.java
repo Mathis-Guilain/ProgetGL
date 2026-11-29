@@ -11,6 +11,8 @@ public class ControleurPrincipal {
     private Partie partie;
     private final ControleurExploration exploration;
     private final ControleurCombat combat;
+    private final ControleurInventaire inventaire;
+    private boolean inventaireOuvert = false;
     private Controleur controleurCourant;
 
     public ControleurPrincipal(Vue vue, Partie partie) {
@@ -19,6 +21,7 @@ public class ControleurPrincipal {
         this.partie.ajouterObservateur(vue);
         this.exploration = new ControleurExploration(partie, vue, new GestionnaireSauvegarde(), this);
         this.combat = new ControleurCombat(partie, vue);
+        this.inventaire = new ControleurInventaire(partie, vue, this);
         this.controleurCourant = exploration;
     }
 
@@ -46,17 +49,37 @@ public class ControleurPrincipal {
         vue.afficherMessage("Fin de la partie.");
     }
 
+    /** Ouvre le menu d'inventaire (appelée par le contrôleur d'exploration). */
+    public void ouvrirInventaire() {
+        inventaireOuvert = true;
+        partie.consulterInventaire();
+        vue.afficherMessage("Inventaire ouvert : equiper <arme>, utiliser <objet>, fermer.");
+    }
+
+    /** Ferme le menu d'inventaire (appelée par le contrôleur d'inventaire). */
+    public void fermerInventaire() {
+        inventaireOuvert = false;
+    }
+
     /** Remplace la partie courante (après un chargement) et reconnecte la vue. */
     public void remplacerPartie(Partie nouvelle) {
         this.partie = nouvelle;
         nouvelle.ajouterObservateur(vue);
         exploration.setPartie(nouvelle);
         combat.setPartie(nouvelle);
+        inventaire.setPartie(nouvelle);
+        inventaireOuvert = false;
         choisirControleur();
     }
 
-    /** Choisit le contrôleur selon le mode de jeu : combat ou exploration. */
+    /** Choisit le contrôleur selon le mode : combat, inventaire ou exploration. */
     private void choisirControleur() {
-        controleurCourant = (partie.getCombatEnCours() != null) ? combat : exploration;
+        if (partie.getCombatEnCours() != null) {
+            controleurCourant = combat;
+        } else if (inventaireOuvert) {
+            controleurCourant = inventaire;
+        } else {
+            controleurCourant = exploration;
+        }
     }
 }

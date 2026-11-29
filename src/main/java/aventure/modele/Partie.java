@@ -129,12 +129,13 @@ public class Partie implements Serializable {
             notifier("Il n'y a pas de « " + nomObjet + " » ici.");
             return;
         }
-        if (!joueur.getInventaire().ajouter(objet)) {
-            notifier("Vous portez déjà une arme : vous ne pouvez pas en prendre une seconde.");
-            return;
-        }
+        joueur.getInventaire().ajouter(objet);
         salle.retirerObjet(objet);
-        notifier("Vous ramassez : " + objet.getNom() + ".");
+        String message = "Vous ramassez : " + objet.getNom() + ".";
+        if (objet instanceof Arme) {
+            message += " Ouvrez l'inventaire pour l'équiper.";
+        }
+        notifier(message);
     }
 
     public void consulterInventaire() {
@@ -142,16 +143,23 @@ public class Partie implements Serializable {
             return;
         }
         Inventaire inventaire = joueur.getInventaire();
+        Arme equipee = inventaire.getArmeEquipee();
         StringBuilder message = new StringBuilder();
         message.append("Points de vie : ").append(joueur.getPointsDeVie())
                 .append("/").append(joueur.getPointsDeVieMax())
                 .append(" - dégâts par attaque : ").append(joueur.getDegats());
+        message.append("\nArme équipée : ")
+                .append(equipee != null ? equipee.getNom() : "aucune");
         if (inventaire.estVide()) {
             message.append("\nVotre inventaire est vide.");
         } else {
             message.append("\nInventaire :");
             for (Objet o : inventaire.getObjets()) {
-                message.append("\n - ").append(o.getNom()).append(" : ").append(o.getDescription());
+                message.append("\n - ").append(o.getNom());
+                if (o == equipee) {
+                    message.append(" [équipée]");
+                }
+                message.append(" : ").append(o.getDescription());
             }
         }
         notifier(message.toString());
@@ -191,6 +199,22 @@ public class Partie implements Serializable {
             message.append("\n").append(tourDuMonstre());
         }
         notifier(message.toString());
+    }
+    
+    public void equiper(String nomArme) {
+        if (partieTerminee()) {
+            return;
+        }
+        Objet objet = joueur.getInventaire().trouver(nomArme);
+        if (objet == null) {
+            notifier("Vous n'avez pas de « " + nomArme + " ».");
+            return;
+        }
+        if (!(objet instanceof Arme)) {
+            notifier("« " + objet.getNom() + " » n'est pas une arme.");
+            return;
+        }
+        utiliser(nomArme);
     }
 
     // ------------------------------------------------------------------

@@ -17,7 +17,12 @@ public class Arme extends Objet {
 
     @Override
     public String utiliser(Joueur j) {
-        return "Inutile de l'utiliser : " + getNom() + " augmente vos dégâts de "
-                + bonusDegats + " tant que vous la portez.";
+        Inventaire inventaire = j.getInventaire();
+        if (inventaire.getArmeEquipee() == this) {
+            return getNom() + " est déjà équipée.";
+        }
+        inventaire.equiper(this);
+        return "Vous équipez " + getNom() + " : vos dégâts passent à "
+                + j.getDegats() + " par attaque.";
     }
 }

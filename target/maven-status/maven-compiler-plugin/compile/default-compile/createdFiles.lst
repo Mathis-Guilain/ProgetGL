@@ -24,4 +24,5 @@ aventure/modele/Personnage.class
 aventure/modele/Joueur.class
 aventure/modele/Combat.class
 aventure/modele/Monde.class
+aventure/controleur/ControleurInventaire.class
 aventure/modele/Cle.class

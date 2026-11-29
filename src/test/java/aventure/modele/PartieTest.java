@@ -47,6 +47,7 @@ class PartieTest {
     private void aller_chercherLaCle() {
         partie.deplacer(Direction.EST);
         partie.ramasser("epee");
+        partie.equiper("epee");
         partie.deplacer(Direction.OUEST);
         partie.deplacer(Direction.OUEST);
         vaincreLeMonstre();
@@ -57,17 +58,41 @@ class PartieTest {
 
     @Test
     void deplacementVersUneSortieInexistanteNeChangeRien() {
-        partie.deplacer(Direction.SUD);
+        partie.deplacer(Direction.EST);
+        partie.deplacer(Direction.EST);
 
-        assertEquals("Hall d'entrée", nomSalle(partie));
+        assertEquals("Armurerie", nomSalle(partie));
     }
 
-    @Test
-    void ramasserUneEpeeAugmenteLesDegats() {
+        @Test
+    void uneArmeRamasseeNEstPasEquipeeAutomatiquement() {
         partie.deplacer(Direction.EST);
         partie.ramasser("epee");
 
+        assertEquals(2, partie.getJoueur().getDegats());
+    }
+
+    @Test
+    void equiperUneArmeAugmenteLesDegats() {
+        partie.deplacer(Direction.EST);
+        partie.ramasser("epee");
+        partie.equiper("epee");
+
         assertEquals(5, partie.getJoueur().getDegats());
+    }
+    
+    @Test
+    void lesDegatsDependentDeLArmeEquipee() {
+        partie.deplacer(Direction.EST);
+        partie.ramasser("epee");
+        partie.deplacer(Direction.NORD);
+        partie.ramasser("hache");
+
+        assertEquals(2, partie.getJoueur().getDegats());
+        partie.equiper("epee");
+        assertEquals(5, partie.getJoueur().getDegats());
+        partie.equiper("hache");
+        assertEquals(6, partie.getJoueur().getDegats());
     }
 
     @Test
@@ -105,17 +130,50 @@ class PartieTest {
         assertNotNull(partie.getJoueur().getSalleCourante().trouverObjet("cle"));
     }
 
-    @Test
+        @Test
     void parcoursCompletJusquAuTresor() {
-        aller_chercherLaCle();
+        // Armes
+        partie.deplacer(Direction.EST);
+        partie.ramasser("epee");
+        partie.ramasser("potion");
+        partie.deplacer(Direction.NORD);
+        partie.ramasser("hache");
+        partie.equiper("hache");
+        partie.deplacer(Direction.SUD);
+        partie.deplacer(Direction.OUEST);
+
+        // Gobelin, puis jardin
+        partie.deplacer(Direction.OUEST);
+        vaincreLeMonstre();
+        partie.ramasser("cle");
+        partie.deplacer(Direction.OUEST);
+        partie.ramasser("grande potion");
+        partie.deplacer(Direction.EST);
+        partie.deplacer(Direction.EST);
+
+        // Araignée dans la cave
+        partie.deplacer(Direction.SUD);
+        assertNotNull(partie.getCombatEnCours());
+        vaincreLeMonstre();
+        partie.ramasser("cle argent");
+        partie.deplacer(Direction.NORD);
+
+        // Première porte, puis squelette
+        partie.deplacer(Direction.NORD);
         partie.utiliser("cle");
         partie.deplacer(Direction.NORD);
         assertNotNull(partie.getCombatEnCours());
-
         vaincreLeMonstre();
         assertEquals(EtatPartie.EN_COURS, partie.getEtat());
 
+        // Soin, seconde porte, puis ogre
+        partie.utiliser("grande potion");
+        partie.utiliser("cle argent");
         partie.deplacer(Direction.NORD);
+        assertNotNull(partie.getCombatEnCours());
+        assertEquals(EtatPartie.EN_COURS, partie.getEtat());
+
+        vaincreLeMonstre();
         assertEquals(EtatPartie.GAGNEE, partie.getEtat());
     }
 
@@ -123,11 +181,12 @@ class PartieTest {
     void lAvancementSurvitALaSerialisation() throws Exception {
         partie.deplacer(Direction.EST);
         partie.ramasser("epee");
+        partie.equiper("epee");
 
         Partie rechargee = sauvegarderPuisCharger(partie);
 
         assertEquals("Armurerie", nomSalle(rechargee));
-        assertNotNull(rechargee.getJoueur().getInventaire().getArme());
+        assertNotNull(rechargee.getJoueur().getInventaire().getArmeEquipee());
         assertNull(rechargee.getCombatEnCours());
         rechargee.ajouterObservateur(evenement -> { });
     }

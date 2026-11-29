@@ -73,10 +73,15 @@ En exploration :
     prendre <objet>        ramasse un objet (une seule arme possible)
     utiliser <objet>       utilise un objet (clé, potion...)
     parler <personnage>    parle à un personnage de la salle
-    inventaire             affiche l'inventaire et les points de vie
+    inventaire             ouvre le menu d'inventaire
     sauvegarder            enregistre la partie
     charger                recharge la partie sauvegardée
     quitter                quitte le jeu
+    
+Dans le menu d'inventaire :
+    equiper <arme>         équipe une arme (une seule à la fois)
+    utiliser <objet>       utilise un objet (potion, clé...)
+    fermer                 retour à l'exploration
 
 En combat (rencontre d'un monstre) :
     attaquer               attaque le monstre

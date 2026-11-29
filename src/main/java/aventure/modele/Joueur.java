@@ -35,10 +35,10 @@ public class Joueur extends Personnage {
         ajouterPointsDeVie(n);
     }
 
-    /** Dégâts de base plus bonus de l'arme portée, s'il y en a une. */
+        /** Dégâts de base plus bonus de l'arme équipée, s'il y en a une. */
     @Override
     public int getDegats() {
-        Arme arme = inventaire.getArme();
+        Arme arme = inventaire.getArmeEquipee();
         return super.getDegats() + (arme != null ? arme.getBonusDegats() : 0);
     }
 }

@@ -1,5 +1,6 @@
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Objet.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/EtatPartie.java
+/home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/controleur/ControleurInventaire.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Personnage.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Arme.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Monde.java
