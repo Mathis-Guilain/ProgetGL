@@ -8,6 +8,7 @@
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Cle.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Joueur.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/controleur/ControleurCombat.java
+/home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/vue/VueGraphique.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/controleur/ControleurExploration.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Partie.java
 /home/guilain/Documents/INFO 5/GL/ProjetGL/ProgetGL/src/main/java/aventure/modele/Tresor.java

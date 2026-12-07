@@ -1,5 +1,6 @@
 aventure/modele/Objet.class
 aventure/controleur/ControleurCombat.class
+aventure/vue/VueGraphique$2.class
 aventure/persistance/GestionnaireSauvegarde.class
 aventure/vue/Vue.class
 aventure/modele/Tresor.class
@@ -17,9 +18,12 @@ aventure/modele/Salle.class
 aventure/controleur/ControleurPrincipal.class
 aventure/modele/Monstre.class
 aventure/Main.class
+aventure/vue/VueGraphique$Instantane.class
+aventure/vue/VueGraphique$1.class
 aventure/modele/ObservateurPartie.class
 aventure/modele/Direction.class
 aventure/modele/Arme.class
+aventure/vue/VueGraphique.class
 aventure/modele/Personnage.class
 aventure/modele/Joueur.class
 aventure/modele/Combat.class

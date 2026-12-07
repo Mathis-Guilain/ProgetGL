@@ -1,11 +1,16 @@
 package aventure.vue;
 
 import aventure.modele.ObservateurPartie;
+import aventure.modele.Partie;
 
 public interface Vue extends ObservateurPartie {
 
-    /** Lit une saisie du joueur. Renvoie null si l'entrée est terminée. */
+    
     String lireSaisie();
 
     void afficherMessage(String message);
+
+    
+    default void setPartie(Partie partie) {
+    }
 }

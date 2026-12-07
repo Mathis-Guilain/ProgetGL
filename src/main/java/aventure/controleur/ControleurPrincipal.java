@@ -19,6 +19,7 @@ public class ControleurPrincipal {
         this.vue = vue;
         this.partie = partie;
         this.partie.ajouterObservateur(vue);
+        vue.setPartie(partie);
         this.exploration = new ControleurExploration(partie, vue, new GestionnaireSauvegarde(), this);
         this.combat = new ControleurCombat(partie, vue);
         this.inventaire = new ControleurInventaire(partie, vue, this);
@@ -65,6 +66,7 @@ public class ControleurPrincipal {
     public void remplacerPartie(Partie nouvelle) {
         this.partie = nouvelle;
         nouvelle.ajouterObservateur(vue);
+        vue.setPartie(nouvelle);
         exploration.setPartie(nouvelle);
         combat.setPartie(nouvelle);
         inventaire.setPartie(nouvelle);
